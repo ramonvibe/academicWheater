@@ -8,8 +8,8 @@ Dashboard de clima: pesquise uma cidade, escolha entre os resultados quando houv
 ## Arquitetura
 
 ```
-Navegador  →  frontend (porta 5173)  →  backend Express (porta 3000)  →  Open-Meteo
-                 HTML/CSS/JS              /api/cidades, /api/clima        geocoding + forecast
+Navegador  →  frontend React (porta 5173)  →  backend Express (porta 3000)  →  Open-Meteo
+                                              /api/cidades, /api/clima        geocoding + forecast
 ```
 
 O frontend nunca chama a Open-Meteo diretamente: toda consulta externa passa pelo backend.
@@ -17,17 +17,20 @@ O frontend nunca chama a Open-Meteo diretamente: toda consulta externa passa pel
 ## Tecnologias
 
 - Backend: Node.js + Express 4 (ES modules), `node:test` para testes
-- Frontend: HTML, CSS e JavaScript puros (sem framework e sem etapa de build), servido por um pequeno servidor Express
+- Frontend: React 18 com Vite 5 (JavaScript, sem TypeScript)
+- API externa: Open-Meteo (Geocoding API e Weather Forecast API), sem chave
 - API externa: Open-Meteo (Geocoding API e Weather Forecast API), sem chave
 
 ## Requisitos
 
-- Sistema operacional: Windows 10/11, macOS ou Linux
+- Sistema operacional: Windows 10/11, macOS ou Linux (os comandos abaixo valem para os três)
 - Node.js 18 ou superior (testado com Node 24). Confira com `node -v`
 - npm (vem com o Node.js). Gerenciador de pacotes: npm
 - Git (para clonar o repositório)
 - Conexão com a internet (a Open-Meteo é consultada a cada busca)
 - Portas livres no computador: **3000** (backend) e **5173** (frontend)
+
+Não é preciso definir variáveis de ambiente nem editar arquivos para rodar o projeto.
 
 ## Instalação
 
@@ -65,12 +68,14 @@ Em outro terminal (o backend precisa continuar rodando):
 
 ```bash
 cd frontend
-npm start
+npm run dev
 ```
 
 Abra no navegador: **http://localhost:5173**
 
-Para trocar a porta do frontend, use `PORT=8080 npm start` (Linux/macOS) ou `set PORT=8080 && npm start` (Windows, cmd). Se trocar a porta do backend, ajuste a constante `API` em `frontend/public/app.js`.
+Para gerar a versão de produção (opcional): `npm run build`. A pasta `dist/` é criada e pode ser servida com `npm run preview`.
+
+Portas fixas: o frontend usa 5173 (`frontend/vite.config.js`) e o backend usa 3000. Se precisar mudar alguma delas, ajuste esses arquivos e a constante `API_URL` em `frontend/src/api.js`.
 
 ## Passo a passo de uso
 
@@ -116,7 +121,7 @@ academicWheater/
 ├── README.md
 ├── LICENSE
 ├── backend/        # API Express (server.js, clima.js, clima.test.js)
-└── frontend/       # dashboard (server.js e public/)
+└── frontend/       # dashboard React + Vite (index.html, vite.config.js, src/)
 ```
 
 ## Licença

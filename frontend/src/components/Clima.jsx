@@ -24,7 +24,7 @@ export default function Clima({ dados }) {
             <Card indice={1} icone="temp" rotulo="Temperatura" valor={numero(dados.temperatura, 1) + '°C'} />
             <Card indice={2} icone="sensacao" rotulo="Sensação térmica" valor={numero(dados.sensacao_termica, 1) + '°C'} />
             <Card indice={3} icone="umidade" rotulo="Umidade" valor={numero(dados.umidade, 0) + '%'} />
-            <Card indice={4} icone="vento" rotulo="Vento" valor={numero(dados.vento, 1) + ' km/h'} />
+            <Card indice={4} icone="vento" rotulo="Vento" valor={numero(dados.vento, 1) + 'km/h'} />
             <Card indice={5} icone="condicao" rotulo="Condição" valor={texto(dados.condicao)} />
             <Card indice={6} icone="horario" rotulo="Horário" valor={formatarHorario(dados.horario)} />
           </>

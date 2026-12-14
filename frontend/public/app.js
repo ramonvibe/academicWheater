@@ -82,7 +82,7 @@
     if (!v) return '—';
     var d = new Date(v);
     if (isNaN(d.getTime())) return String(v);
-    return d.toLocaleString('pt-BR');
+    return d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   }
 
   function texto(v) {
